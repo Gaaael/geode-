@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a1011">
+<title>Descargar Geode+</title>
+<style>
+:root{--bg:#1a1011;--pink:#ffb3a7;--blush:#ffd9d4;--violet:#8a78d8;--cream:#f7ead0;--ink:#1a1011;--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:#f3e6e4;font-family:"Quicksand","Nunito",Roboto,system-ui,sans-serif;overflow-x:hidden}
+
+/* Fondo: manchas que cambian de forma (morphing) */
+.blob{position:fixed;filter:blur(70px);opacity:.32;z-index:0;pointer-events:none;animation:morph 13s ease-in-out infinite alternate}
+.b1{width:70vmax;height:70vmax;left:-25vmax;top:-20vmax;background:var(--violet)}
+.b2{width:60vmax;height:60vmax;right:-25vmax;bottom:-15vmax;background:var(--pink);animation-delay:-6s}
+@keyframes morph{0%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%;transform:translate(0,0) rotate(0)}
+ 100%{border-radius:30% 60% 70% 40%/50% 60% 30% 60%;transform:translate(7vmax,5vmax) rotate(45deg)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+
+main{position:relative;z-index:1;min-height:100svh;max-width:480px;margin:0 auto;padding:36px 20px calc(36px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center}
+.float{animation:float 4.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+#logo{width:min(44vw,180px);height:min(44vw,180px);cursor:pointer;overflow:visible;filter:drop-shadow(0 10px 30px #8a78d855)}
+h1{margin:0;font-weight:500;font-size:min(15vw,70px);letter-spacing:.01em;display:flex;justify-content:center}
+h1 span{display:inline-block}
+.tag{margin:-8px 0 0;color:#a89a9a;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+
+.card{width:100%;text-align:left;background:#251719cc;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid #ffffff14;border-radius:30px;padding:22px 22px 20px}
+.card h2{margin:0 0 8px;color:var(--pink);font:600 13px Roboto,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.card p{margin:0;font:400 16px/1.65 Roboto,system-ui,sans-serif;color:#e6d8d6}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{padding:7px 14px;border-radius:99px;font:500 13px Roboto,sans-serif;background:#33211f;color:var(--blush);border:1px solid #ffffff12}
+.chip.hot{background:var(--violet);color:#fff;border:0}
+
+/* Botón de descarga */
+.dl{position:relative;width:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;
+  background:var(--pink);color:var(--ink);font:500 20px Roboto,system-ui,sans-serif;padding:20px 28px;border-radius:999px;
+  box-shadow:0 0 0 1px #f09a8e inset,0 12px 40px #ffb3a733;will-change:transform;touch-action:manipulation}
+.dl::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-50%;background:linear-gradient(100deg,transparent,#ffffff77,transparent);transform:skewX(-20deg);animation:shine 3.4s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-50%}100%{left:130%}}
+.fill{position:absolute;inset:0;background:#ffffff55;transform:scaleX(0);transform-origin:left}
+.dl>*{position:relative}.dl .fill{position:absolute}
+.dl svg{width:26px;height:26px}
+small{color:#8f8081;font:400 12.5px Roboto,sans-serif}
+@media (prefers-reduced-motion:reduce){.blob,.float,.dl::after{animation:none}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<svg id="fx" xmlns="http://www.w3.org/2000/svg"></svg>
+
+<main>
+  <div class="float">
+    <!-- Logo Geode vectorial (mismo del launcher) -->
+    <svg id="logo" viewBox="165 123 1020 1020" aria-label="Geode+">
+      <defs>
+        <linearGradient id="gOut" gradientUnits="userSpaceOnUse" x1="420" y1="150" x2="800" y2="1110"><stop offset="0" stop-color="#f7f2fc"/><stop offset=".25" stop-color="#e2d6ee"/><stop offset=".55" stop-color="#c3a2c9"/><stop offset=".85" stop-color="#9a80d4"/><stop offset="1" stop-color="#8b76d6"/></linearGradient>
+        <linearGradient id="gIn" gradientUnits="userSpaceOnUse" x1="0" y1="340" x2="0" y2="935"><stop offset="0" stop-color="#fbf5e3"/><stop offset=".35" stop-color="#f1dcba"/><stop offset=".75" stop-color="#d4a9ae"/><stop offset="1" stop-color="#bf93b0"/></linearGradient>
+      </defs>
+      <g stroke-linejoin="round" stroke-width="14">
+        <path fill="url(#gOut)" stroke="url(#gOut)" d="M672 150 L726 182 L292 515 L430 1018 L905 1020 L1092 462 L1146 522 L985 1090 Q975 1112 940 1112 L395 1112 Q365 1110 357 1078 L194 530 Q192 500 217 484 Z"/>
+        <path fill="url(#gIn)" stroke="url(#gIn)" d="M385 568 Q384 556 398 548 L655 356 Q672 344 690 356 L950 552 Q967 566 961 588 L864 902 Q856 926 828 926 L500 926 Q487 925 483 912 L472 862 L792 860 Q803 859 806 846 L871 602 L672 438 L408 630 Z"/>
+      </g>
+    </svg>
+  </div>
+
+  <h1 id="title"><span style="color:#ffd9d4">G</span><span style="color:#b78fa3">e</span><span style="color:#8a78d8">o</span><span style="color:#b78fa3">d</span><span style="color:#ffd9d4">e</span><span style="color:#f7ead0">+</span></h1>
+  <p class="tag">Launcher para Android</p>
+
+  <section class="card">
+    <h2>Acerca de</h2>
+    <p>Geode+, un proyecto de la comunidad de GD que busca emular el juego con mods y plugins completamente gratis, a diferencia de Geode real, el cual piensa pedir dinero por el cargador de mods.</p>
+    <div class="chips"><span class="chip hot">100% gratis</span><span class="chip">Mods</span><span class="chip">Plugins</span><span class="chip">Comunidad GD</span><span class="chip">APK</span></div>
+  </section>
+
+  <!-- Botón de descarga: enlace real a MediaFire -->
+  <a id="dl" class="dl" href="https://www.mediafire.com/file/47h96bdthi1fj7r/Geode+.apk/file" rel="noopener">
+    <span class="fill"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6.5 10.5 12 16l5.5-5.5M5 20h14"/></svg>
+    <span id="lbl">Descargar APK</span>
+  </a>
+  <small>Proyecto de la comunidad · no oficial</small>
+</main>
+
+<script>
+const URL_DL = document.getElementById("dl").href;
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const PASTEL = ["#ffb3a7","#ffd9d4","#b9a6ee","#8a78d8","#f7ead0","#ffb3d1"], NS = "http://www.w3.org/2000/svg";
+const spring = p => p>=1 ? 1 : 1 - Math.exp(-6*p)*Math.cos(14*p);        // spring amortiguado
+const anim = (el, fn, dur, n=50) => { const f=[]; for(let i=0;i<=n;i++) f.push(fn(i/n)); return el.animate(f,{duration:dur,easing:"linear"}).finished.catch(()=>{}); };
+
+/* Partículas vectoriales (estallido) */
+function burst(x,y,n=28){
+  for(let i=0;i<n;i++){
+    const star=Math.random()<.35, s=4+Math.random()*7, el=document.createElementNS(NS,star?"polygon":"circle");
+    if(star) el.setAttribute("points",`0,${-s*1.6} ${s*.5},${-s*.5} ${s*1.6},0 ${s*.5},${s*.5} 0,${s*1.6} ${-s*.5},${s*.5} ${-s*1.6},0 ${-s*.5},${-s*.5}`); else el.setAttribute("r",s);
+    el.setAttribute("fill",PASTEL[i%6]); $("fx").appendChild(el);
+    const a=Math.random()*6.283, d=70+Math.random()*160, dx=Math.cos(a)*d, dy=Math.sin(a)*d;
+    el.animate([{transform:`translate(${x}px,${y}px) scale(0)`,opacity:1},{transform:`translate(${x+dx*.8}px,${y+dy*.8-30}px) scale(1.2) rotate(120deg)`,opacity:1,offset:.45},{transform:`translate(${x+dx}px,${y+dy+70}px) scale(0) rotate(260deg)`,opacity:0}],
+      {duration:800+Math.random()*500,easing:"cubic-bezier(.2,.7,.3,1)"}).finished.then(()=>el.remove());
+  }
+}
+const mid = el => {const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+
+/* Partículas ambientales que suben lentamente */
+for(let i=0;i<16;i++){
+  const el=document.createElementNS(NS,"circle"), x=Math.random()*innerWidth, s=2+Math.random()*4;
+  el.setAttribute("r",s); el.setAttribute("fill",PASTEL[i%6]); $("fx").appendChild(el);
+  el.animate([{transform:`translate(${x}px,${innerHeight+20}px)`,opacity:0},{opacity:.7,offset:.2},{transform:`translate(${x+(Math.random()-.5)*120}px,-30px)`,opacity:0}],
+    {duration:9000+Math.random()*9000,delay:-Math.random()*12000,iterations:Infinity,easing:"linear"});
+}
+
+/* Logo: backflip parabólico con squash & stretch (toca el logo) */
+let flipping=false;
+$("logo").addEventListener("pointerdown",async()=>{
+  if(flipping) return; flipping=true; const lg=$("logo"), H=110;
+  const [x,y]=mid(lg); burst(x,y+40,14);
+  await anim(lg,p=>{
+    if(p<.6){const u=p/.6,e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,st=1+.18*Math.sin(Math.PI*u);
+      return{transform:`translateY(${-H*4*u*(1-u)}px) rotate(${-360*e}deg) scale(${1/st},${st})`,filter:`blur(${1.2*Math.sin(Math.PI*u)}px)`};}
+    const v=(p-.6)/.4,s=-.28*(1-spring(v)); return{transform:`translateY(${-s*10}px) scale(${1-s*.7},${1+s})`,filter:"blur(0)",transformOrigin:"50% 100%"};
+  },1250,70);
+  flipping=false;
+});
+
+/* Entrada escalonada con rebote elástico */
+const ease="cubic-bezier(.34,1.7,.5,1)";
+$("logo").animate([{transform:"scale(0) rotate(-200deg)"},{transform:"none"}],{duration:1000,easing:ease});
+[...$("title").children].forEach((l,i)=>l.animate([{opacity:0,transform:"translateY(40px) scaleY(1.4)"},{opacity:1,transform:"none"}],{duration:700,delay:250+i*80,easing:ease,fill:"backwards"}));
+[".tag",".card","#dl","small"].forEach((q,i)=>document.querySelector(q).animate([{opacity:0,transform:"translateY(50px) scale(.9)"},{opacity:1,transform:"none"}],{duration:800,delay:700+i*130,easing:ease,fill:"backwards"}));
+
+/* Botón: microinteracción táctil + secuencia de descarga */
+const dl=$("dl"); let busy=false;
+dl.addEventListener("pointerdown",()=>{ if(!busy) dl.style.transform="scale(.94,.88)"; });
+["pointerup","pointerleave","pointercancel"].forEach(ev=>dl.addEventListener(ev,()=>{ if(!busy) dl.style.transform=""; }));
+dl.addEventListener("click",async e=>{
+  e.preventDefault(); if(busy) return; busy=true; dl.style.transform="";
+  await anim(dl,p=>{const s=spring(p);return{transform:`scale(${.9+.1*s},${.8+.2*s})`}},500);
+  const [x,y]=mid(dl); burst(x,y,36);
+  $("lbl").textContent="Preparando descarga…";
+  await dl.querySelector(".fill").animate([{transform:"scaleX(0)"},{transform:"scaleX(1)"}],{duration:1500,easing:"cubic-bezier(.6,0,.2,1)",fill:"forwards"}).finished;
+  $("lbl").textContent="Abriendo MediaFire…"; await sleep(300);
+  window.location.href=URL_DL;                          // lleva al archivo en MediaFire
+  await sleep(1500);                                    // por si el usuario regresa a la página
+  dl.querySelector(".fill").getAnimations().forEach(a=>a.cancel()); $("lbl").textContent="Descargar APK"; busy=false;
+});
+</script>
+</body>
+</html> 
